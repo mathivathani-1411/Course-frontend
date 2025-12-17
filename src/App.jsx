@@ -24,20 +24,23 @@ export default function App() {
         {/* Home */}
         <Route path="/" element={<Home />} />
 
-        {/* Student */}
+        {/* Student Auth */}
         <Route path="/student/login" element={<StudentLogin />} />
         <Route path="/student/register" element={<StudentSignup />} />
 
-        {/* Courses Flow */}
+        {/* Courses */}
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:id" element={<CourseDetails />} />
         <Route path="/courses/:id/player" element={<CoursePlayer />} />
         <Route path="/courses/:id/quiz" element={<Quiz />} />
 
         {/* Certificate */}
-       <Route path="/certificate/:name/:courseId" element={<Certificate />} />
+        <Route
+          path="/certificate/:name/:courseId"
+          element={<Certificate />}
+        />
 
-        {/* Student Dashboard with Navbar */}
+        {/* Student Dashboard (Nested) */}
         <Route path="/student" element={<DashboardLayout />}>
           <Route path="courses" element={<Courses />} />
           <Route path="my-courses" element={<MyCourses />} />

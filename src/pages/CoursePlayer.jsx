@@ -13,12 +13,36 @@ export default function CoursePlayer() {
   const [completedLessons, setCompletedLessons] = useState([]);
   const [videoProgress, setVideoProgress] = useState(0);
   
-  // Mock lessons data
+  // Course lessons with actual content
   const lessons = [
-    { id: 1, title: "Introduction", duration: "45 min", videoUrl: "https://www.youtube.com/embed/bMknfKXIFA8" },
-    { id: 2, title: "Components & JSX", duration: "60 min", videoUrl: "https://www.youtube.com/embed/Ke90Tje7VS0" },
-    { id: 3, title: "Props & State", duration: "75 min", videoUrl: "https://www.youtube.com/embed/4UZrsTqkcW4" },
-    { id: 4, title: "Final Project", duration: "90 min", videoUrl: "https://www.youtube.com/embed/w7ejDZ8SWv8" }
+    { 
+      id: 1, 
+      title: "Introduction to React", 
+      duration: "45 min", 
+      videoUrl: "https://www.youtube.com/embed/bMknfKXIFA8",
+      topics: ["What is React?", "Setting up development environment", "Creating your first React app", "Understanding JSX basics"]
+    },
+    { 
+      id: 2, 
+      title: "Components & JSX", 
+      duration: "60 min", 
+      videoUrl: "https://www.youtube.com/embed/Ke90Tje7VS0",
+      topics: ["Functional vs Class Components", "JSX syntax and rules", "Rendering elements", "Component composition"]
+    },
+    { 
+      id: 3, 
+      title: "Props & State Management", 
+      duration: "75 min", 
+      videoUrl: "https://www.youtube.com/embed/4UZrsTqkcW4",
+      topics: ["Understanding Props", "State with useState Hook", "Event handling", "Conditional rendering"]
+    },
+    { 
+      id: 4, 
+      title: "Building a Todo App", 
+      duration: "90 min", 
+      videoUrl: "https://www.youtube.com/embed/w7ejDZ8SWv8",
+      topics: ["Project setup", "Creating components", "Managing state", "Adding functionality", "Styling the app"]
+    }
   ];
 
   useEffect(() => {
@@ -172,9 +196,7 @@ export default function CoursePlayer() {
             >
               📝 {showNotes ? 'Hide Notes' : 'Take Notes'}
             </button>
-            <button className="action-btn secondary">
-              🔖 Download Resources
-            </button>
+
             <button 
               className={`action-btn primary ${!watched ? 'disabled' : ''}`}
               disabled={!watched}
@@ -240,6 +262,22 @@ export default function CoursePlayer() {
                   <div className="lesson-content">
                     <h4>{index + 1}. {lesson.title}</h4>
                     <span className="lesson-time">{lesson.duration}</span>
+                    
+                    {/* Show topics for current lesson */}
+                    {index === currentLesson && (
+                      <div className="lesson-topics">
+                        <span className="topics-label">Topics covered:</span>
+                        <ul className="topics-list">
+                          {lesson.topics.map((topic, topicIndex) => (
+                            <li key={topicIndex} className="topic-item">
+                              <span className="topic-bullet">•</span>
+                              <span>{topic}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    
                     {getLessonStatus(index) === 'completed' && (
                       <span className="completion-badge">✓ Completed</span>
                     )}

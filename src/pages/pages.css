@@ -4620,3 +4620,70 @@ body {
   transform: translateY(-5px);
   box-shadow: 0 15px 35px rgba(16, 185, 129, 0.15);
 }
+/* ===== LESSON TOPICS DISPLAY ===== */
+.lesson-topics {
+  margin-top: 10px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border-left: 3px solid #4f46e5;
+}
+
+.topics-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4f46e5;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.topics-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.topic-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.topic-bullet {
+  color: #4f46e5;
+  font-weight: bold;
+  margin-top: 1px;
+}
+
+.topic-item:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== ENHANCED LESSON ITEM FOR TOPICS ===== */
+.lesson-item.active {
+  background: #eef2ff;
+  border-left: 4px solid #4f46e5;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.15);
+  padding: 15px;
+}
+
+.lesson-item.active .lesson-content {
+  width: 100%;
+}
+
+/* ===== RESPONSIVE TOPICS ===== */
+@media (max-width: 768px) {
+  .lesson-topics {
+    padding: 8px;
+  }
+  
+  .topic-item {
+    font-size: 11px;
+  }
+}
